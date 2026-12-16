@@ -133,7 +133,7 @@
 - Backup & Restore hanya placeholder (belum ada integrasi Google Drive).
 - Belum ada arsip/edit target tabungan dari UI.
 - Tidak ada repository Git.
-- Distribusi APK: belum ada hosting permanen. Link sementara (59 menit) dibuat via tmpfiles.org; untuk link tetap butuh GitHub Releases/Firebase Hosting/host statis.
+- Distribusi APK: GitHub Release v1.0.0 → https://github.com/FallinVanjava/DompetKu/releases/download/v1.0.0/app-release.apk (59 MB, signed, sha256 3174ce74...26fcdad).
 
 ## Next tasks
 
