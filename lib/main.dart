@@ -1,3 +1,5 @@
+import 'package:device_preview/device_preview.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,11 +13,15 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final themeMode = await loadStoredThemeMode();
   runApp(
-    ProviderScope(
-      overrides: [
-        themeModeProvider.overrideWith(() => ThemeModeController(themeMode)),
-      ],
-      child: const DompetKuApp(),
+    DevicePreview(
+      enabled: !kReleaseMode,
+      defaultDevice: Devices.ios.iPhone13,
+      builder: (context) => ProviderScope(
+        overrides: [
+          themeModeProvider.overrideWith(() => ThemeModeController(themeMode)),
+        ],
+        child: const DompetKuApp(),
+      ),
     ),
   );
 }
@@ -33,7 +39,10 @@ class DompetKuApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
       routerConfig: ref.watch(appRouterProvider),
-      builder: (context, child) => UnlockGate(child: AppGate(child: child!)),
+      builder: (context, child) => DevicePreview.appBuilder(
+        context,
+        UnlockGate(child: AppGate(child: child!)),
+      ),
     );
   }
 }
