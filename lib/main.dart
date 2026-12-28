@@ -35,6 +35,9 @@ void main() async {
     DevicePreview(
       enabled: !kReleaseMode,
       defaultDevice: Devices.ios.iPhone13,
+      isToolbarVisible: false,
+      backgroundColor: Colors.black,
+      padding: EdgeInsets.zero,
       // device_preview 1.3.1 mengabaikan parameter `data`; konfigurasi dibaca
       // dari storage.load(), jadi kembalikan data langsung tanpa persistensi.
       storage: const _DebugDevicePreviewStorage(),
