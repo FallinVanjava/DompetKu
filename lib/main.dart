@@ -18,6 +18,7 @@ void main() async {
       defaultDevice: Devices.ios.iPhone13,
       // Nonaktifkan penyimpanan preferensi device agar selalu pakai iPhone 13.
       storage: DevicePreviewStorage.none(),
+      data: DevicePreviewData(isFrameVisible: false),
       builder: (context) => ProviderScope(
         overrides: [
           themeModeProvider.overrideWith(() => ThemeModeController(themeMode)),
