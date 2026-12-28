@@ -10,15 +10,15 @@ import 'features/ledger/app_gate.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_mode_controller.dart';
 
-/// Storage khusus debug: selalu mengembalikan `isFrameVisible: false` tanpa
-/// menyimpan ke disk, sehingga DevicePreview tidak menyimpan pilihan device
-/// sebelumnya dan frame iPhone selalu tersembunyi.
+/// Storage khusus debug: selalu mengembalikan `isFrameVisible: true` (frame
+/// iPhone tampil) dan tidak menyimpan ke disk, sehingga DevicePreview tidak
+/// menyimpan pilihan device/frame sebelumnya.
 class _DebugDevicePreviewStorage extends DevicePreviewStorage {
   const _DebugDevicePreviewStorage();
 
   @override
   Future<DevicePreviewData?> load() async =>
-      const DevicePreviewData(isFrameVisible: false);
+      const DevicePreviewData(isFrameVisible: true);
 
   @override
   Future<void> save(DevicePreviewData data) async {}
